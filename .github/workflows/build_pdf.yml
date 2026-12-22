@@ -50,11 +50,46 @@ jobs:
               toc-depth: 3
               number-sections: true
               papersize: a4
+              fontsize: 11pt
               geometry:
                 - margin=2.5cm
               include-in-header:
                 - text: |
+                    % Required packages
+                    \usepackage{graphicx}
+                    \usepackage{adjustbox}
+                    \usepackage{fvextra}
+
+                    % Fix missing annotation command
                     \providecommand{\circled}[1]{\textsuperscript{(#1)}}
+
+                    % Automatically wrap long code and console output
+                    \fvset{
+                      breaklines=true,
+                      breakanywhere=true,
+                      fontsize=\small
+                    }
+
+                    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{
+                      commandchars=\\\{\},
+                      breaklines=true,
+                      breakanywhere=true,
+                      fontsize=\small
+                    }
+
+                    % Automatically resize oversized graphics
+                    \NewDocumentCommand{\RfourDSFitGraphics}{s O{} m}{
+                      \maxsizebox*{0.98\linewidth}{0.82\textheight}{
+                        \IfBooleanTF{#1}
+                          {\RfourDSOriginalIncludeGraphics*[#2]{#3}}
+                          {\RfourDSOriginalIncludeGraphics[#2]{#3}}
+                      }
+                    }
+
+                    \AtBeginDocument{
+                      \let\RfourDSOriginalIncludeGraphics\includegraphics
+                      \let\includegraphics\RfourDSFitGraphics
+                    }
           EOF
 
       - name: Generate PDF
