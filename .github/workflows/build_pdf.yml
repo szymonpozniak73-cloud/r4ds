@@ -1,3 +1,4 @@
+
 name: Generate R for Data Science PDF
 
 on:
@@ -51,6 +52,9 @@ jobs:
               papersize: a4
               geometry:
                 - margin=2.5cm
+              include-in-header:
+                - text: |
+                    \providecommand{\circled}[1]{\textsuperscript{(#1)}}
           EOF
 
       - name: Generate PDF
